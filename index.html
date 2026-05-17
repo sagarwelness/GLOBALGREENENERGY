@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>GLOBAL GREEN ENERGY</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Poppins, Arial, sans-serif;
+background:var(--light);
+}
+
+:root{
+	--primary: #c40000; /* Deep Blue */
+	--secondary: #ff8c00; /* Industrial Blue */
+	--accent: #0f4c81; /* Cyan Accent */
+	--dark: #23272f; /* Dark Gray */
+	--light: #f4f6fb; /* Light Gray */
+	--white: #fff;
+	--success: #43a047;
+	--danger: #e53935;
+}
+
+header{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+padding:15px 5%;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 3px 12px rgba(0,0,0,.15);
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+}
+
+.logo{
+display:flex;
+gap:15px;
+align-items:center;
+color:white;
+}
+
+.logo img{
+width:65px;
+height:65px;
+background:white;
+padding:6px;
+border-radius:12px;
+}
+
+.social-icons{
+display:flex;
+gap:12px;
+}
+
+.social-icons a{
+width:54px;
+height:54px;
+background:rgba(25, 118, 210, 0.12);
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+color:var(--primary);
+text-decoration:none;
+font-size:2rem;
+transition:background 0.2s, color 0.2s;
+}
+.social-icons a:hover {
+	background: var(--primary);
+	color: var(--white);
+}
+
+.hero{
+min-height:90vh;
+
+background:
+	linear-gradient(rgba(26,35,126,0.75),rgba(25,118,210,0.65)),
+	url("batteryshop.jpg");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:30px;
+color:var(--white);
+}
+
+.hero h2{
+font-size:3rem;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:800px;
+margin:auto;
+margin-bottom:30px;
+}
+
+.hero-btn{
+background:var(--accent);
+padding:15px 30px;
+border-radius:30px;
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+section{
+padding:80px 5%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.section-title h2{
+font-size:2.5rem;
+color:var(--primary);
+}
+
+.about-container{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:40px;
+}
+
+.about-text{
+background:var(--white);
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+}
+
+.about-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:20px;
+}
+
+.services{
+background:var(--light);
+}
+
+.quote-box{
+background:var(--white);
+padding:50px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+}
+
+.quote-box i{
+font-size:90px;
+color:var(--primary);
+margin-bottom:20px;
+}
+
+.animated-text{
+font-size:1.8rem;
+font-weight:600;
+}
+
+.client-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:20px;
+}
+
+.client-card{
+background:var(--white);
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.client-card img{
+height:80px;
+object-fit:contain;
+width:100%;
+}
+
+.enquiry-wrapper{
+background:white;
+padding:40px;
+border-radius:25px;
+max-width:900px;
+margin:auto;
+box-shadow:0 10px 35px rgba(0,0,0,.08);
+}
+
+.input-group{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+input,
+textarea,
+select{
+padding:15px;
+width:100%;
+border-radius:12px;
+border:1px solid #ddd;
+margin-bottom:20px;
+}
+
+.submit-btn{
+background:linear-gradient(135deg,#c40000,#ff8c00);
+padding:15px;
+border:none;
+width:100%;
+color:white;
+font-weight:600;
+border-radius:12px;
+cursor:pointer;
+}
+
+.floating-buttons{
+position:fixed;
+right:20px;
+bottom:20px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.floating-buttons a{
+width:70px;
+height:70px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:50%;
+color:var(--white);
+text-decoration:none;
+font-size:2.2rem;
+}
+
+.whatsapp{
+background:var(--success);
+}
+
+.call{
+background:var(--danger);
+}
+
+footer{
+background:var(--dark);
+color:var(--white);
+padding:60px 5%;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+@media(max-width:768px){
+
+.about-container{
+grid-template-columns:1fr;
+}
+
+.input-group{
+grid-template-columns:1fr;
+}
+
+.hero h2{
+font-size:2rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<header>
+
+<div class="topbar">
+
+<div class="logo">
+
+<img src="logo.png">
+
+<div>
+
+<h2>GLOBAL GREEN ENERGY</h2>
+
+<p>
+Sales • Service • Maintenance
+</p>
+
+</div>
+
+</div>
+
+
+<div class="social-icons">
+
+<a href="#"><i class="fab fa-facebook"></i></a>
+
+<a href="#"><i class="fab fa-instagram"></i></a>
+
+<a href="#"><i class="fab fa-youtube"></i></a>
+
+</div>
+
+</div>
+
+</header>
+
+
+
+<section class="hero">
+
+<div>
+
+<h2>
+Authorized Dealer For
+Vehicle & Inverter Batteries
+</h2>
+
+<p>
+
+Car Batteries • Bike Batteries • Truck Batteries •
+Inverter Batteries • UPS Batteries • Doorstep Replacement
+
+</p>
+
+<a href="#enquiry"
+class="hero-btn">
+
+Get Battery Quote
+
+</a>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<div class="section-title">
+
+<h2>About Us</h2>
+
+<p>
+Trusted battery dealer with installation support
+</p>
+
+</div>
+
+
+<div class="about-container">
+
+<div class="about-text">
+
+<p>
+
+GLOBAL GREEN ENERGY provides sales,
+replacement, maintenance and doorstep installation
+for all major battery brands.
+
+</p>
+
+<br>
+
+<p>✔ Car Battery</p>
+<p>✔ Bike Battery</p>
+<p>✔ Inverter Battery</p>
+<p>✔ Truck Battery</p>
+<p>✔ Tractor Battery</p>
+<p>✔ UPS Battery</p>
+<p>✔ Old Battery Exchange</p>
+
+<br>
+
+<p>
+
+Authorized dealer of Exide, Amaron,
+Livfast, Luminous, Microtek and more.
+
+</p>
+
+</div>
+
+
+<div class="about-image">
+
+<img src="batteryshop.jpg">
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="services">
+
+<div class="section-title">
+
+<h2>Our Services</h2>
+
+</div>
+
+<div class="quote-box">
+
+<i class="fas fa-car-battery"></i>
+
+<div id="animatedQuote"
+class="animated-text">
+
+Doorstep Battery Replacement
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<div class="section-title">
+
+<h2>Battery Categories</h2>
+
+</div>
+
+
+<div class="client-grid">
+
+<div class="client-card">
+🚗<br><br>Car Batteries
+</div>
+
+<div class="client-card">
+🏍<br><br>Bike Batteries
+</div>
+
+<div class="client-card">
+⚡<br><br>Inverter Batteries
+</div>
+
+<div class="client-card">
+🚚<br><br>Truck Batteries
+</div>
+
+<div class="client-card">
+🔋<br><br>UPS Batteries
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="enquiry">
+
+<div class="section-title">
+
+<h2>Send Enquiry</h2>
+
+</div>
+
+<div class="enquiry-wrapper">
+
+<form>
+
+<div class="input-group">
+
+<input placeholder="Name">
+
+<input placeholder="Phone">
+
+</div>
+
+<input placeholder="Email">
+
+<select>
+
+<option>Select Requirement</option>
+
+<option>Car Battery</option>
+
+<option>Bike Battery</option>
+
+<option>Inverter Battery</option>
+
+<option>Truck Battery</option>
+
+<option>Battery Replacement</option>
+
+</select>
+
+
+<textarea placeholder="Vehicle Model / Battery Requirement">
+
+</textarea>
+
+<input type="file">
+
+<button class="submit-btn">
+
+Submit Enquiry
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+
+<section>
+
+<div class="section-title">
+
+<h2>Brands Available</h2>
+
+</div>
+
+<div class="client-grid">
+
+<div class="client-card">
+<img src="exide.png">
+</div>
+
+<div class="client-card">
+<img src="amaron.png">
+</div>
+
+<div class="client-card">
+<img src="livfast.png">
+</div>
+
+<div class="client-card">
+<img src="microtek.png">
+</div>
+
+<div class="client-card">
+<img src="luminous.png">
+</div>
+
+</div>
+
+</section>
+
+
+
+<div class="floating-buttons">
+
+<a class="whatsapp"
+href="https://wa.me/919764910870">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+
+<a class="call"
+href="tel:+919764910870">
+
+<i class="fas fa-phone"></i>
+
+</a>
+
+</div>
+
+
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3>Address</h3>
+
+Pune, Maharashtra
+
+</div>
+
+
+<div>
+
+<h3>Contact</h3>
+
++91 97649 10870
+
+</div>
+
+
+<div>
+
+<h3>Business Hours</h3>
+
+Mon-Sat<br>
+
+9 AM – 8 PM
+
+</div>
+
+</div>
+
+</footer>
+
+
+
+<script>
+
+const quotes=[
+
+"Doorstep Battery Replacement",
+
+"Old Battery Exchange Available",
+
+"Car & Bike Battery Sales",
+
+"Authorized Exide Dealer",
+
+"Inverter Battery Installation",
+
+"Emergency Jump Start Support"
+
+];
+
+let i=0;
+
+setInterval(()=>{
+
+i=(i+1)%quotes.length;
+
+document.getElementById(
+"animatedQuote"
+).innerHTML=quotes[i];
+
+},3000)
+
+</script>
+
+<!-- Location Map Section (Appended, not disturbing original page) -->
+<div style="width:100%;background:#f6f8fb;padding:40px 0 0 0;">
+	<div style="max-width:600px;margin:0 auto 40px auto;text-align:center;">
+		<h2 style="color:#c40000;font-family:Poppins,Arial,sans-serif;margin-bottom:18px;">Our Location</h2>
+		<div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,0.08);">
+			<iframe
+				src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3782.23496429581!2d73.8296!3d18.6803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b79338fcd7b3%3A0x2e685637a9d67c93!2sMRJH%2B4R8%2C%20Jadhav%20Wadi%2C%20Chikhali%2C%20Pimpri-Chinchwad%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1715940000000!5m2!1sen!2sin"
+				width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+		</div>
+		<div style="margin-top:12px;color:#333;font-size:1.1rem;">MRJH+4R8, Jadhav Wadi, Chikhali, Pimpri-Chinchwad, Maharashtra</div>
+	</div>
+</div>
+</body>
+</html>
